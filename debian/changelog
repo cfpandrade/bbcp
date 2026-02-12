@@ -1,10 +1,18 @@
+bbcp (1.0.2-1) unstable; urgency=medium
+
+  * Update maintainer contact information
+  * Update maintainer email to cfpandrade@gmail.com
+  * Update maintainer name to Carlos Andrade
+
+ -- Carlos Andrade <cfpandrade@gmail.com>  Thu, 12 Feb 2026 17:56:59 +0000
+
 bbcp (1.0.1-1) unstable; urgency=medium
 
   * Add maintainer credit to help output
   * Display fork maintainer information in bbcp --help
   * Update version to 1.0.1
 
- -- Carlos Andrade <carlos@perezandrade.com>  Mon, 09 Dec 2024 00:30:00 -0500
+ -- Carlos Andrade <cfpandrade@gmail.com>  Mon, 09 Dec 2024 00:30:00 -0500
 
 bbcp (1.0.0-1) unstable; urgency=medium
 
@@ -20,4 +28,4 @@ bbcp (1.0.0-1) unstable; urgency=medium
     - Real-time progress monitoring
     - Seamless SSH integration
 
- -- Carlos <cfpandrade@users.noreply.github.com>  Sun, 08 Dec 2024 21:29:00 -0500
+ -- Carlos Andrade <cfpandrade@gmail.com>  Sun, 08 Dec 2024 21:29:00 -0500

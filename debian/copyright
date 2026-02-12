@@ -1,15 +1,15 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: bbcp
-Upstream-Contact: Carlos <cfpandrade@users.noreply.github.com>
+Upstream-Contact: Carlos Andrade <cfpandrade@gmail.com>
 Source: https://github.com/cfpandrade/bbcp
 
 Files: *
 Copyright: 2002-2012 Board of Trustees of the Leland Stanford, Jr., University
-           2024 Carlos
+           2024 Carlos Andrade
 License: GPL-3.0+
 
 Files: debian/*
-Copyright: 2024 Carlos <cfpandrade@users.noreply.github.com>
+Copyright: 2024 Carlos Andrade <cfpandrade@gmail.com>
 License: GPL-3.0+
 
 License: GPL-3.0+
