@@ -1,7 +1,7 @@
 Source: bbcp
 Section: net
 Priority: optional
-Maintainer: Carlos <cfpandrade@users.noreply.github.com>
+Maintainer: Carlos Andrade <cfpandrade@gmail.com>
 Build-Depends: debhelper (>= 10), g++, libssl-dev, zlib1g-dev, make
 Standards-Version: 4.1.3
 Homepage: https://github.com/cfpandrade/bbcp
