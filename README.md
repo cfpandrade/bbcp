@@ -33,7 +33,7 @@ bbcp --version
 
 Removing it later is just `sudo apt remove bbcp`.
 
-**Tested on**: Ubuntu 26.04 LTS, 25.10, 24.04 LTS, 22.04 LTS and Debian 13 (every push builds all of them)
+**Tested on**: Ubuntu 26.04 LTS, 25.10, 24.04 LTS, 22.04 LTS and Debian 13
 
 ### Building from Source
 
