@@ -413,7 +413,8 @@ void bbcp_Config::Arguments(int argc, char **argv, int cfgfd)
        case '$': cout <<bbcp_License <<endl;
                  exit(0);
                  break;
-       case '#': cout <<bbcp_Version.VData <<endl;
+       case '#': cout <<bbcp_Version.PkgVersion
+                      <<" (protocol " <<bbcp_Version.VData <<')' <<endl;
                  exit(0);
                  break;
        case '-': break;
@@ -659,18 +660,18 @@ H("-C cfn  process the named configuration file at time of encounter.")
 H("-d path requests relative source path addressing and target path creation.")
 H("-D      turns on debugging.")
 H("-e      error check data for transmission errors using md5 checksum.")
-H("-E csa  specify checksum alorithm and optionally report or verify checksum.")
+H("-E csa  specify checksum algorithm and optionally report or verify checksum.")
 H("        csa: [%]{a32|c32|md5}[=[<value> | <outfile>]]")
 H("-f      forces the copy by first unlinking the target file before copying.")
 H("-F      does not check to see if there is enough space on the target node.")
 H("-h      print help information.")
-H("-i idfn is the name of the ssh identify file for source and target.")
+H("-i idfn is the name of the ssh identity file for source and target.")
 H("-I slfn is the name of the file that holds the list of files to be copied.")
 H("        With -I no source files need be specified on the command line.")
 H("-k      keep the destination file even when the copy fails.")
 H("-K      do not rm the file when -f specified, only truncate it.")
 H("-l logf logs standard error to the specified file.")
-H("-L args sets the logginng level and log message destination.")
+H("-L args sets the logging level and log message destination.")
 H("-m mode target file mode as [dmode/][fmode] but one mode must be present.")
 H("        Default dmode is 0755 and fmode is 0644 or it comes via -p option.")
 H("-n      do not use DNS to resolve IP addresses to host names.")
@@ -680,10 +681,10 @@ H("-s snum number of network streams to use (default is 4).")
 H("-o      enforces output ordering (writes in ascending offset order).")
 H("-O      omits files that already exist at the target node (useful with -r).")
 H("-p      preserve source mode, ownership, and dates.")
-H("-P sec  produce a progress message every sec seconds (15 sec minimum).")
+H("-P sec  produce a progress message every sec seconds (1 sec minimum).")
 H("-q lvl  specifies the quality of service for routers that support QOS.")
 H("-r      copy subdirectories and their contents (actual files only).")
-H("-R args enables real-time copy where args specific handling options.")
+H("-R args enables real-time copy where args specify handling options.")
 H("-S cmd  command to start bbcp on the source node.")
 H("-T cmd  command to start bbcp on the target node.")
 H("-t sec  sets the time limit for the copy to complete.")
@@ -707,12 +708,13 @@ I("user    the user under which the copy is to be performed. The default is")
 H("        to use the current login name.")
 H("host    the location of the file. The default is to use the current host.")
 H("Inspec  the name of the source file(s) (also see -I).")
-H("Outspec the name of the target file or directory (required if >1 input file.\n")
-H("******* Complete details at: http://www.slac.stanford.edu/~abh/bbcp")
+H("Outspec the name of the target file or directory (required if >1 input file).\n")
+H("******* Complete details at: https://s2c2.slac.stanford.edu/user-access-information-and-process/user-information/data-access-and-transfer")
 H("")
 H("This package maintained by Carlos Andrade <carlos@perezandrade.com>")
 H("Fork: https://github.com/cfpandrade/bbcp")
-I(bbcp_Version.Version)
+I("Version: " <<bbcp_Version.PkgVersion <<" (protocol "
+               <<bbcp_Version.VData <<')')
 exit(rc);
 }
   

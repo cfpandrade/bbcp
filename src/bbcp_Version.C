@@ -52,6 +52,10 @@ Author    = "Andrew Hanushevsky";
 Version   = "Version: 14.04.14.00.1";
 //           0123456789
 VData     = Version+9;
+
+// Keep in step with debian/changelog and the project() version in CMakeLists.txt
+//
+PkgVersion = "1.1.0";
 };
 
 /******************************************************************************/

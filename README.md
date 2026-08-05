@@ -6,7 +6,7 @@ Securely and quickly copy data from source to target using multiple parallel str
 
 This is a public fork of bbcp. The original bbcp was developed at SLAC National Accelerator Laboratory at Stanford University.
 
-**Original project**: http://www.slac.stanford.edu/~abh/bbcp
+**Original project**: https://s2c2.slac.stanford.edu/user-access-information-and-process/user-information/data-access-and-transfer
 
 ## Features
 
@@ -37,7 +37,22 @@ Removing it later is just `sudo apt remove bbcp`.
 
 ### Building from Source
 
-Needed on other platforms, or if you want to build a specific commit:
+Needed on other platforms, or if you want to build a specific commit. Install the
+dependencies for your system first:
+
+```bash
+# Ubuntu/Debian
+sudo apt-get update
+sudo apt-get install -y build-essential libssl-dev zlib1g-dev g++
+
+# RHEL/Rocky/AlmaLinux/Fedora
+sudo dnf install -y gcc-c++ openssl-devel zlib-devel make
+
+# macOS
+xcode-select --install
+```
+
+Then build and install:
 
 ```bash
 git clone https://github.com/cfpandrade/bbcp.git
@@ -47,37 +62,19 @@ sudo cp ../bin/*/bbcp /usr/local/bin/
 bbcp --version
 ```
 
-### Platform-Specific
+There is also a `./build.sh --install` helper and a CMake build - see
+[BUILDING.md](BUILDING.md) for both, along with build options and troubleshooting.
 
-#### Ubuntu/Debian
-
-```bash
-sudo apt-get update
-sudo apt-get install -y build-essential libssl-dev zlib1g-dev g++
-cd src && make
-sudo cp ../bin/*/bbcp /usr/local/bin/
-```
-
-**Note**: Recent releases ship GCC 15 and OpenSSL 3.5 - both fully supported. The four
+**Note**: Recent releases ship GCC 15 and OpenSSL 3.5 - both fully supported. The
 packages above are all you need; older instructions mentioning `libnsl-dev` no longer apply.
 
-#### RHEL/Rocky/AlmaLinux/Fedora
+### Prerequisites
 
-```bash
-sudo dnf install -y gcc-c++ openssl-devel zlib-devel make
-cd src && make
-sudo cp ../bin/*/bbcp /usr/local/bin/
-```
-
-#### macOS
-
-```bash
-# Install Xcode Command Line Tools (if needed)
-xcode-select --install
-
-cd src && make
-sudo cp ../bin/*/bbcp /usr/local/bin/
-```
+- C++ compiler (g++ 7+ or clang++)
+- OpenSSL development libraries
+- zlib development libraries
+- POSIX threads support
+- CMake 3.10+ (optional, for CMake builds)
 
 ## Usage Examples
 
@@ -157,18 +154,18 @@ bbcp: At 140506 17:33:58 copy 96% complete; 84571.9 KB/s
     -d path requests relative source path addressing and target path creation.
     -D      turns on debugging.
     -e      error check data for transmission errors using md5 checksum.
-    -E csa  specify checksum alorithm and optionally report or verify checksum.
+    -E csa  specify checksum algorithm and optionally report or verify checksum.
             csa: [%]{a32|c32|md5}[=[<value> | <outfile>]]
     -f      forces the copy by first unlinking the target file before copying.
     -F      does not check to see if there is enough space on the target node.
     -h      print help information.
-    -i idfn is the name of the ssh identify file for source and target.
+    -i idfn is the name of the ssh identity file for source and target.
     -I slfn is the name of the file that holds the list of files to be copied.
             With -I no source files need be specified on the command line.
     -k      keep the destination file even when the copy fails.
     -K      do not rm the file when -f specified, only truncate it.
     -l logf logs standard error to the specified file.
-    -L args sets the logginng level and log message destination.
+    -L args sets the logging level and log message destination.
     -m mode target file mode as [dmode/][fmode] but one mode must be present.
             Default dmode is 0755 and fmode is 0644 or it comes via -p option.
     -n      do not use DNS to resolve IP addresses to host names.
@@ -178,10 +175,10 @@ bbcp: At 140506 17:33:58 copy 96% complete; 84571.9 KB/s
     -o      enforces output ordering (writes in ascending offset order).
     -O      omits files that already exist at the target node (useful with -r).
     -p      preserve source mode, ownership, and dates.
-    -P sec  produce a progress message every sec seconds (15 sec minimum).
+    -P sec  produce a progress message every sec seconds (1 sec minimum).
     -q lvl  specifies the quality of service for routers that support QOS.
     -r      copy subdirectories and their contents (actual files only).
-    -R args enables real-time copy where args specific handling options.
+    -R args enables real-time copy where args specify handling options.
     -S cmd  command to start bbcp on the source node.
     -T cmd  command to start bbcp on the target node.
     -t sec  sets the time limit for the copy to complete.
@@ -206,9 +203,9 @@ bbcp: At 140506 17:33:58 copy 96% complete; 84571.9 KB/s
             to use the current login name.
     host    the location of the file. The default is to use the current host.
     Inspec  the name of the source file(s) (also see -I).
-    Outspec the name of the target file or directory (required if >1 input file.
+    Outspec the name of the target file or directory (required if >1 input file).
     
-**Complete details**: http://www.slac.stanford.edu/~abh/bbcp
+**Complete details**: https://s2c2.slac.stanford.edu/user-access-information-and-process/user-information/data-access-and-transfer
 
 ## Performance Tips
 
@@ -239,35 +236,8 @@ bbcp: At 140506 17:33:58 copy 96% complete; 84571.9 KB/s
 | Built-in Compression | ✓ | ✓ | ✓ | ✓ |
 | Checksumming | ✓ | ✗ | ✓ | ✓ |
 | Resume Capability | ✓ | ✗ | ✓ | ✓ |
-| Progress Display | ✓ | ✗ | ✓ | ✓ |
+| Progress Display | ✓ | ✓ | ✓ | ✓ |
 | SSH Compatible | ✓ | ✓ | ✓ | ✗ |
-
-## Building from Source
-
-### Quick Build
-
-```bash
-# Using the build script (easiest)
-./build.sh --install
-
-# Using make (traditional)
-cd src && make
-sudo cp ../bin/*/bbcp /usr/local/bin/
-
-# Using CMake (modern)
-mkdir build && cd build && cmake .. && make
-sudo make install
-```
-
-**For detailed build instructions**, see [BUILDING.md](BUILDING.md)
-
-### Prerequisites
-
-- C++ compiler (g++ 7+ or clang++)
-- OpenSSL development libraries
-- zlib development libraries
-- POSIX threads support
-- CMake 3.10+ (optional, for CMake builds)
 
 ## Contributing
 
@@ -282,7 +252,7 @@ We welcome contributions! Here's how you can help:
 ## Support
 
 - **Issues**: https://github.com/cfpandrade/bbcp/issues
-- **Original Documentation**: http://www.slac.stanford.edu/~abh/bbcp
+- **Original Documentation**: https://s2c2.slac.stanford.edu/user-access-information-and-process/user-information/data-access-and-transfer
 - **Stanford SLAC**: Original authors and maintainers
 
 ## License

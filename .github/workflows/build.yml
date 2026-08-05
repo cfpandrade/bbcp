@@ -201,6 +201,27 @@ jobs:
                  --quiet \
                  src/ || true
 
+  version-consistency:
+    name: Version Consistency
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v7
+
+    - name: Compare declared versions
+      run: |
+        CHANGELOG=$(dpkg-parsechangelog -S Version | cut -d- -f1)
+        CMAKE=$(sed -n 's/^project(bbcp VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+        SOURCE=$(sed -n 's/^PkgVersion = "\([0-9.]*\)".*/\1/p' src/bbcp_Version.C)
+        echo "debian/changelog:      $CHANGELOG"
+        echo "CMakeLists.txt:        $CMAKE"
+        echo "bbcp_Version.C:        $SOURCE"
+        if [ "$CHANGELOG" != "$CMAKE" ] || [ "$CHANGELOG" != "$SOURCE" ]; then
+          echo "ERROR: these must all declare the same version"
+          exit 1
+        fi
+
   create-release:
     name: Create Release Artifacts
     needs: [build-linux, build-container, build-macos]

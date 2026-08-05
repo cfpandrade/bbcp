@@ -34,6 +34,12 @@ class bbcp_Version
        const char  *Version;
        const char  *VData;
 
+       // Version of this package, as released and packaged. Kept apart from
+       // Version/VData above, which identify the protocol and are exchanged
+       // with the other node at login; changing those would make every peer
+       // running stock bbcp report a version mismatch.
+       const char  *PkgVersion;
+
              int    Check(char *vno);
 
              int    Verify(char *node, char *vno);

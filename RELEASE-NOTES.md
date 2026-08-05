@@ -124,7 +124,7 @@ Future improvements planned:
 
 - **Issues**: https://github.com/cfpandrade/bbcp/issues
 - **Documentation**: https://github.com/cfpandrade/bbcp/blob/master/README.md
-- **Original Project**: http://www.slac.stanford.edu/~abh/bbcp
+- **Original Project**: https://s2c2.slac.stanford.edu/user-access-information-and-process/user-information/data-access-and-transfer
 
 ## Credits
 

@@ -137,13 +137,14 @@ sudo apt-get install -y build-essential libssl-dev zlib1g-dev g++ cmake
 ./build.sh --install
 ```
 
-Supported versions:
+Built on every push:
+- Ubuntu 26.04 LTS (Resolute)
+- Ubuntu 25.10 (Questing)
 - Ubuntu 24.04 LTS (Noble)
 - Ubuntu 22.04 LTS (Jammy)
-- Ubuntu 20.04 LTS (Focal)
-- Ubuntu 18.04 LTS (Bionic)
-- Debian 12 (Bookworm)
-- Debian 11 (Bullseye)
+- Debian 13 (Trixie)
+
+Older releases are no longer exercised by CI but are expected to work.
 
 ### RHEL / CentOS / Rocky / AlmaLinux / Fedora
 
@@ -171,12 +172,9 @@ brew install cmake
 ./build.sh --install
 ```
 
-Supported versions:
+Built on every push:
 - macOS 15 (Sequoia)
 - macOS 14 (Sonoma)
-- macOS 13 (Ventura)
-- macOS 12 (Monterey)
-- macOS 11 (Big Sur)
 
 Architectures:
 - Intel (x86_64)
@@ -377,7 +375,7 @@ diff /tmp/test.txt /tmp/test2.txt
 ## Additional Resources
 
 - [Main README](README.md) - Usage examples and quick start
-- [Original Documentation](http://www.slac.stanford.edu/~abh/bbcp) - Stanford SLAC official docs
+- [Original Documentation](https://s2c2.slac.stanford.edu/user-access-information-and-process/user-information/data-access-and-transfer) - Stanford SLAC official docs
 - [GitHub Issues](https://github.com/cfpandrade/bbcp/issues) - Report build problems
 
 ## Contributing Build Improvements
