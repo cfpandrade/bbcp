@@ -1,3 +1,15 @@
+bbcp (1.1.1-1) unstable; urgency=medium
+
+  * Report the package version in bbcp --version instead of the upstream
+    protocol version, which is now shown alongside it
+  * Update the SLAC documentation link, which no longer resolved
+  * Correct the documented minimum for -P, which the code enforces as 1
+    second rather than 15
+  * Fix typos in the option help and remove a duplicated build section
+    from the README
+
+ -- Carlos Andrade <cfpandrade@gmail.com>  Wed, 05 Aug 2026 12:15:00 +0000
+
 bbcp (1.1.0-1) unstable; urgency=medium
 
   * Fix build failure on Ubuntu 25.10 and other current releases by dropping

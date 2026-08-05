@@ -26,8 +26,8 @@ and upgrades for you. Grab the `.deb` from the [latest release](https://github.c
 
 ```bash
 # Replace the version with whatever the latest release is
-wget https://github.com/cfpandrade/bbcp/releases/latest/download/bbcp_1.1.0-1_amd64.deb
-sudo apt install ./bbcp_1.1.0-1_amd64.deb
+wget https://github.com/cfpandrade/bbcp/releases/latest/download/bbcp_1.1.1-1_amd64.deb
+sudo apt install ./bbcp_1.1.1-1_amd64.deb
 bbcp --version
 ```
 

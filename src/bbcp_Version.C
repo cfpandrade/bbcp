@@ -55,7 +55,7 @@ VData     = Version+9;
 
 // Keep in step with debian/changelog and the project() version in CMakeLists.txt
 //
-PkgVersion = "1.1.0";
+PkgVersion = "1.1.1";
 };
 
 /******************************************************************************/
