@@ -23,7 +23,7 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
 
     - name: Install dependencies
       run: |
@@ -57,9 +57,72 @@ jobs:
         ./bbcp --version || true
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v5
       with:
         name: bbcp-${{ matrix.os }}
+        path: bin/*/bbcp
+
+  # GitHub only hosts runner images for Ubuntu LTS releases, so interim
+  # releases and other distros are covered in containers instead.
+  build-container:
+    name: Build on ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: "ubuntu:26.04"
+            slug: ubuntu-26.04
+            name: "Ubuntu 26.04 LTS"
+          - image: "ubuntu:25.10"
+            slug: ubuntu-25.10
+            name: "Ubuntu 25.10"
+          - image: "debian:13"
+            slug: debian-13
+            name: "Debian 13"
+
+    steps:
+    # Installed before checkout so the action can use git rather than
+    # falling back to a tarball download.
+    - name: Install dependencies
+      run: |
+        apt-get update
+        apt-get install -y build-essential libssl-dev zlib1g-dev g++ cmake git ca-certificates
+
+    - name: Checkout code
+      uses: actions/checkout@v5
+
+    - name: Build with Make
+      run: |
+        cd src
+        make
+        cd ..
+
+    - name: Test binary
+      run: |
+        BINARY=$(find bin -name bbcp -type f | head -n1)
+        if [ -x "$BINARY" ]; then
+          echo "Binary found: $BINARY"
+          $BINARY --version || true
+          $BINARY --help || true
+        else
+          echo "ERROR: Binary not found or not executable"
+          exit 1
+        fi
+
+    - name: Build with CMake
+      run: |
+        mkdir -p build
+        cd build
+        cmake ..
+        make
+        ./bbcp --version || true
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v5
+      with:
+        name: bbcp-${{ matrix.slug }}
         path: bin/*/bbcp
 
   build-macos:
@@ -77,7 +140,7 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
 
     - name: Install dependencies
       run: |
@@ -112,7 +175,7 @@ jobs:
         ./bbcp --version || true
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v5
       with:
         name: bbcp-${{ matrix.os }}
         path: bin/*/bbcp
@@ -123,7 +186,7 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
 
     - name: Install dependencies
       run: |
@@ -140,13 +203,13 @@ jobs:
 
   create-release:
     name: Create Release Artifacts
-    needs: [build-linux, build-macos]
+    needs: [build-linux, build-container, build-macos]
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
 
     steps:
     - name: Download all artifacts
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v5
       with:
         path: artifacts
 

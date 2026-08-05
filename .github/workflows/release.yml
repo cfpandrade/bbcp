@@ -17,7 +17,7 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
       with:
         fetch-depth: 0
 
@@ -94,7 +94,7 @@ jobs:
         sha256sum "$DEB_FILE" > "${DEB_FILE}.sha256"
 
     - name: Upload Debian package as artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v5
       with:
         name: debian-package
         path: dist/*.deb
@@ -195,7 +195,7 @@ jobs:
 
     steps:
     - name: Download Debian package
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v5
       with:
         name: debian-package
 

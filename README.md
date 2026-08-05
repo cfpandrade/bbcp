@@ -38,7 +38,7 @@ bbcp --version
 
 #### Ubuntu/Debian
 
-**Tested on**: 25.10, 24.04 LTS, 22.04 LTS
+**Tested on**: Ubuntu 26.04 LTS, 25.10, 24.04 LTS, 22.04 LTS and Debian 13 (every push builds all of them)
 
 ```bash
 sudo apt-get update
