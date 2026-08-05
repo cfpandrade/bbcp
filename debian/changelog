@@ -1,3 +1,14 @@
+bbcp (1.1.0-1) unstable; urgency=medium
+
+  * Fix build failure on Ubuntu 25.10 and other current releases by dropping
+    the obsolete -lnsl from the Linux link flags
+  * Fix the CMake build under Clang, which rejected the narrowing conversions
+    the Makefile build already waived
+  * Extend CI coverage to Ubuntu 26.04, 25.10 and Debian 13
+  * Document installing from the Debian package
+
+ -- Carlos Andrade <cfpandrade@gmail.com>  Wed, 05 Aug 2026 11:30:00 +0000
+
 bbcp (1.0.2-1) unstable; urgency=medium
 
   * Update maintainer contact information

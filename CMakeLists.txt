@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10)
-project(bbcp VERSION 1.0.2 LANGUAGES C CXX)
+project(bbcp VERSION 1.1.0 LANGUAGES C CXX)
 
 # Set C++ standard
 set(CMAKE_CXX_STANDARD 11)

@@ -19,17 +19,30 @@ This is a public fork of bbcp. The original bbcp was developed at SLAC National 
 
 ## Installation
 
-### Quick Install
+### Debian Package (Ubuntu/Debian)
+
+The quickest route on Ubuntu and Debian - no build tools, and `apt` handles removal
+and upgrades for you. Grab the `.deb` from the [latest release](https://github.com/cfpandrade/bbcp/releases/latest):
 
 ```bash
-# Clone the repository
+# Replace the version with whatever the latest release is
+wget https://github.com/cfpandrade/bbcp/releases/latest/download/bbcp_1.1.0-1_amd64.deb
+sudo apt install ./bbcp_1.1.0-1_amd64.deb
+bbcp --version
+```
+
+Removing it later is just `sudo apt remove bbcp`.
+
+**Tested on**: Ubuntu 26.04 LTS, 25.10, 24.04 LTS, 22.04 LTS and Debian 13 (every push builds all of them)
+
+### Building from Source
+
+Needed on other platforms, or if you want to build a specific commit:
+
+```bash
 git clone https://github.com/cfpandrade/bbcp.git
 cd bbcp/src
-
-# Build
 make
-
-# Install to system PATH
 sudo cp ../bin/*/bbcp /usr/local/bin/
 bbcp --version
 ```
@@ -37,8 +50,6 @@ bbcp --version
 ### Platform-Specific
 
 #### Ubuntu/Debian
-
-**Tested on**: Ubuntu 26.04 LTS, 25.10, 24.04 LTS, 22.04 LTS and Debian 13 (every push builds all of them)
 
 ```bash
 sudo apt-get update

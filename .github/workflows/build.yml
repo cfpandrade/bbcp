@@ -23,7 +23,7 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v5
+      uses: actions/checkout@v7
 
     - name: Install dependencies
       run: |
@@ -57,7 +57,7 @@ jobs:
         ./bbcp --version || true
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v5
+      uses: actions/upload-artifact@v7
       with:
         name: bbcp-${{ matrix.os }}
         path: bin/*/bbcp
@@ -91,7 +91,7 @@ jobs:
         apt-get install -y build-essential libssl-dev zlib1g-dev g++ cmake git ca-certificates
 
     - name: Checkout code
-      uses: actions/checkout@v5
+      uses: actions/checkout@v7
 
     - name: Build with Make
       run: |
@@ -120,7 +120,7 @@ jobs:
         ./bbcp --version || true
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v5
+      uses: actions/upload-artifact@v7
       with:
         name: bbcp-${{ matrix.slug }}
         path: bin/*/bbcp
@@ -140,7 +140,7 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v5
+      uses: actions/checkout@v7
 
     - name: Install dependencies
       run: |
@@ -175,7 +175,7 @@ jobs:
         ./bbcp --version || true
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v5
+      uses: actions/upload-artifact@v7
       with:
         name: bbcp-${{ matrix.os }}
         path: bin/*/bbcp
@@ -186,7 +186,7 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v5
+      uses: actions/checkout@v7
 
     - name: Install dependencies
       run: |
@@ -209,7 +209,7 @@ jobs:
 
     steps:
     - name: Download all artifacts
-      uses: actions/download-artifact@v5
+      uses: actions/download-artifact@v8
       with:
         path: artifacts
 
