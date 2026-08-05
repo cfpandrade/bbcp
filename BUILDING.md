@@ -288,6 +288,14 @@ sudo dnf install zlib-devel
 # zlib is usually pre-installed
 ```
 
+### Cannot Find -lnsl
+
+**Symptom**: The link step fails with "/usr/bin/ld: cannot find -lnsl"
+
+**Solution**: Update to a current checkout. libnsl has not been needed since glibc 2.32
+moved the traditional network entry points into libc, and the flag was removed from the
+Makefile. If you must build an older tag, `sudo apt-get install libnsl-dev` works around it.
+
 ### Compiler Too Old
 
 **Symptom**: Errors about C++11 features not supported

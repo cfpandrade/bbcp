@@ -38,7 +38,7 @@ bbcp --version
 
 #### Ubuntu/Debian
 
-**Tested on**: 24.04 LTS, 22.04 LTS, 20.04 LTS, 18.04 LTS
+**Tested on**: 25.10, 24.04 LTS, 22.04 LTS
 
 ```bash
 sudo apt-get update
@@ -47,7 +47,8 @@ cd src && make
 sudo cp ../bin/*/bbcp /usr/local/bin/
 ```
 
-**Note**: Ubuntu 24.04 uses GCC 13 and OpenSSL 3.0 - fully supported!
+**Note**: Recent releases ship GCC 15 and OpenSSL 3.5 - both fully supported. The four
+packages above are all you need; older instructions mentioning `libnsl-dev` no longer apply.
 
 #### RHEL/Rocky/AlmaLinux/Fedora
 
