@@ -25,9 +25,10 @@ The quickest route on Ubuntu and Debian - no build tools, and `apt` handles remo
 and upgrades for you. Grab the `.deb` from the [latest release](https://github.com/cfpandrade/bbcp/releases/latest):
 
 ```bash
-# Replace the version with whatever the latest release is
-wget https://github.com/cfpandrade/bbcp/releases/latest/download/bbcp_1.1.1-1_amd64.deb
-sudo apt install ./bbcp_1.1.1-1_amd64.deb
+# Fetches whichever release is current - no version to keep up to date
+curl -fsSLO "$(curl -fsSL https://api.github.com/repos/cfpandrade/bbcp/releases/latest \
+              | grep -m1 '"browser_download_url".*_amd64\.deb"' | cut -d'"' -f4)"
+sudo apt install ./bbcp_*_amd64.deb
 bbcp --version
 ```
 

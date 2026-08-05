@@ -648,7 +648,7 @@ H("         [-t sec] [-v] [-V] [-u loc] [-U wsz] [-w [=]wsz] [-x rate] [-y] [-z]
 H("         [-Z pnf[:pnl]] [-4 [loc]] [-$] [-#] [--]")
 I("I/Ospec: [user@][host:]file")
 I("")
-I("Maintained by Carlos Andrade <carlos@perezandrade.com>")
+I("Maintained by Carlos Andrade <cfpandrade@gmail.com>")
 if (rc) exit(rc);
 I("Function: Secure and fast copy utility.")
 I("-a dir  append mode to restart a previously failed copy.")
@@ -711,7 +711,6 @@ H("Inspec  the name of the source file(s) (also see -I).")
 H("Outspec the name of the target file or directory (required if >1 input file).\n")
 H("******* Complete details at: https://s2c2.slac.stanford.edu/user-access-information-and-process/user-information/data-access-and-transfer")
 H("")
-H("This package maintained by Carlos Andrade <carlos@perezandrade.com>")
 H("Fork: https://github.com/cfpandrade/bbcp")
 I("Version: " <<bbcp_Version.PkgVersion <<" (protocol "
                <<bbcp_Version.VData <<')')
