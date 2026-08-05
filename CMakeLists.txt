@@ -58,6 +58,12 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
         -g
     )
 
+    # Clang treats the narrowing conversions in the old struct iovec
+    # initializers as an error; the Makefile build already waives this.
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+        add_compile_options(-Wno-c++11-narrowing)
+    endif()
+
     # Optimization for release builds
     if(CMAKE_BUILD_TYPE MATCHES "Release")
         add_compile_options(-O3)
