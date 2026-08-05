@@ -1,3 +1,12 @@
+bbcp (1.1.2-1) unstable; urgency=medium
+
+  * Use the packaging maintainer address in the help output, which named a
+    different one, and drop the duplicated maintainer line
+  * Resolve the current package from the releases API in the README install
+    command instead of naming a fixed version
+
+ -- Carlos Andrade <cfpandrade@gmail.com>  Wed, 05 Aug 2026 13:05:00 +0000
+
 bbcp (1.1.1-1) unstable; urgency=medium
 
   * Report the package version in bbcp --version instead of the upstream
