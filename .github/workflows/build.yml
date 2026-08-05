@@ -14,18 +14,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-22.04, ubuntu-20.04]
+        os: [ubuntu-24.04, ubuntu-22.04]
         include:
           - os: ubuntu-24.04
             name: "Ubuntu 24.04 LTS"
           - os: ubuntu-22.04
             name: "Ubuntu 22.04 LTS"
-          - os: ubuntu-20.04
-            name: "Ubuntu 20.04 LTS"
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
     - name: Install dependencies
       run: |
@@ -59,7 +57,7 @@ jobs:
         ./bbcp --version || true
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: bbcp-${{ matrix.os }}
         path: bin/*/bbcp
@@ -70,16 +68,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-13, macos-14]
+        os: [macos-14, macos-15]
         include:
-          - os: macos-13
-            name: "macOS 13 (Intel)"
           - os: macos-14
             name: "macOS 14 (Apple Silicon)"
+          - os: macos-15
+            name: "macOS 15 (Apple Silicon)"
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
     - name: Install dependencies
       run: |
@@ -114,7 +112,7 @@ jobs:
         ./bbcp --version || true
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: bbcp-${{ matrix.os }}
         path: bin/*/bbcp
@@ -125,7 +123,7 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
     - name: Install dependencies
       run: |
@@ -148,7 +146,7 @@ jobs:
 
     steps:
     - name: Download all artifacts
-      uses: actions/download-artifact@v3
+      uses: actions/download-artifact@v4
       with:
         path: artifacts
 
