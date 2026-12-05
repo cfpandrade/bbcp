@@ -1,7 +1,7 @@
 name: ciclo
 
 # On a push to dev, the shared battery (cfpandrade/baterias) checks the code. With every battery check green,
-# nothing goes to main from here: bbcp's production is master, and that is decided by hand. On a red battery, Dinesh is told to fix the code (never the tests), up to
+# nothing goes to main from here: bbcp's production is main, and promoting to it is decided by hand. On a red battery, Dinesh is told to fix the code (never the tests), up to
 # three tries in a row; after the third, and whenever a push touches tests or workflows, Carlos is told instead.
 on:
   push:
